@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pemeriksa-keamanan-sosmed"
+version = "1.1.0"
+description = "Cek kekuatan kata sandi media sosial"
+readme = "README.md"
+requires-python = ">=3.6"
+license = { text = "MIT" }
+authors = [
+    { name = "Nuzuli" }
+]
+
+[project.scripts]
+pemeriksa-keamanan-sosmed = "keamanan_sosmed:main"
+
+[tool.setuptools]
+py-modules = ["keamanan_sosmed"]
