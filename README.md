@@ -8,6 +8,7 @@ Aplikasi sederhana untuk mengecek kekuatan kata sandi serta memberikan tips keam
 
 - ✅ Cek kekuatan kata sandi dengan penilaian **lemah / sedang / kuat**
 - ✅ Penilaian dari panjang serta kombinasi huruf, angka, dan simbol
+- ✅ Deteksi pola kata sandi umum secara offline (daftar lokal kecil, urutan, baris papan ketik, pengulangan, mirip tanggal) — kata sandi umum selalu dinilai lemah
 - ✅ Tips keamanan akun setelah hasil ditampilkan
 - ✅ Mode interaktif yang mudah digunakan
 - ✅ Tidak membutuhkan library tambahan (murni pustaka standar Python)
@@ -33,10 +34,12 @@ Program akan meminta kata sandi yang ingin diperiksa, lalu menampilkan kekuatann
 Sebagai pustaka, fungsinya juga bisa diimpor:
 
 ```python
-from keamanan_sosmed import cek_kekuatan_sandi
+from keamanan_sosmed import cek_kekuatan_sandi, deteksi_pola_umum
 
 print(cek_kekuatan_sandi("abc123"))         # sedang
 print(cek_kekuatan_sandi("abc1234567!"))    # kuat
+print(cek_kekuatan_sandi("Password123!"))   # lemah (kata sandi umum)
+print(deteksi_pola_umum("qwerty123"))       # ['kata sandi umum', 'baris papan ketik']
 ```
 
 Dari sumber (repo ini):
